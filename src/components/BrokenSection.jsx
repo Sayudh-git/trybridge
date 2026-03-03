@@ -91,6 +91,17 @@ function FrameworkPipeline() {
 function AmbientBackground() {
     return (
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-0 mix-blend-screen opacity-60">
+            {/* Subtle Faded Dot Grid */}
+            <div
+                className="absolute inset-0 opacity-[0.15]"
+                style={{
+                    backgroundImage: 'radial-gradient(#E8E8F0 1px, transparent 1px)',
+                    backgroundSize: '32px 32px',
+                    maskImage: 'radial-gradient(ellipse at center, black 10%, transparent 80%)',
+                    WebkitMaskImage: 'radial-gradient(ellipse at center, black 10%, transparent 80%)',
+                }}
+            />
+
             {/* Top Left Deep Violet Orb */}
             <motion.div
                 animate={{
@@ -216,20 +227,24 @@ export default function BrokenSection() {
                 </div>
 
                 {/* ─── Act 3: The Solution ───────────────────────── */}
-                <div className="w-full flex flex-col lg:flex-row justify-between items-start lg:items-center gap-12 lg:gap-8 border-t border-brand-divider lg:border-t-0 pt-8 lg:pt-0">
+                <div className="w-full flex flex-col xl:flex-row justify-between items-start xl:items-center gap-12 xl:gap-8 border-t border-brand-divider xl:border-t-0 pt-8 xl:pt-0">
 
                     {/* Solution copy with dim/highlight contrast */}
                     <motion.div
                         initial={{ opacity: 0, y: 16 }}
                         animate={lowerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
                         transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                        className="w-full lg:w-[55%] max-w-2xl"
+                        className="w-full xl:w-auto xl:max-w-none flex-shrink overflow-hidden"
                     >
-                        <p className="font-sans font-light leading-relaxed text-lg sm:text-xl md:text-2xl mb-6">
-                            <span className="text-brand-subtext opacity-60">Most want an integrated approach to inbound marketing.</span><br />
-                            <span className="text-brand-subtext opacity-60 mt-1 inline-block">Where <span className="font-normal text-brand-text">Strategy + Execution + Results</span> happen under one roof.</span>
-                        </p>
-                        <p className="font-sans font-light leading-relaxed text-lg sm:text-xl md:text-2xl">
+                        <div className="font-sans font-light leading-relaxed text-lg sm:text-xl xl:text-[22px] mb-6 pr-4">
+                            <p className="text-brand-subtext opacity-60 whitespace-normal xl:whitespace-nowrap block">Most want an integrated approach to inbound marketing.</p>
+                            <p className="whitespace-normal xl:whitespace-nowrap block mt-1">
+                                <span className="text-brand-subtext opacity-60">Where</span>{' '}
+                                <span className="font-normal text-brand-text">Strategy + Execution + Results</span>{' '}
+                                <span className="text-brand-subtext opacity-60">happen under one roof.</span>
+                            </p>
+                        </div>
+                        <p className="font-sans font-light leading-relaxed text-lg sm:text-xl md:text-2xl whitespace-normal xl:whitespace-nowrap">
                             <span className="text-brand-subtext opacity-60">That's where we come in… all ready to</span>{' '}
                             <span className="font-serif font-bold italic text-brand-accent tracking-wide">Bridge</span>{' '}
                             <span className="text-brand-subtext opacity-60">the gap.</span>
@@ -241,7 +256,7 @@ export default function BrokenSection() {
                         initial={{ opacity: 0 }}
                         animate={lowerInView ? { opacity: 1 } : { opacity: 0 }}
                         transition={{ duration: 0.6, delay: 0.5, ease: 'easeOut' }}
-                        className="w-full lg:w-[45%] flex justify-start lg:justify-end relative"
+                        className="w-full xl:w-auto flex-shrink-0 flex justify-start xl:justify-end relative"
                     >
                         <FrameworkPipeline />
                     </motion.div>
